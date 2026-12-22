@@ -6,10 +6,9 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v4-38bdf8?style=flat&logo=tailwindcss)](https://tailwindcss.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL%20RLS-3ecf8e?style=flat&logo=supabase)](https://supabase.com/)
-[![Tests](https://img.shields.io/badge/Tests-239%20Passed-success?style=flat&logo=checkmarx)](tests/)
-[![Security Headers](https://img.shields.io/badge/Security-A%2B%20Headers%20%26%20CSP-emerald?style=flat)](next.config.ts)
+[![Tests](https://img.shields.io/badge/Tests-259%20checks%20passing-success?style=flat)](tests/)
 
-> **Phase 8 Production Release**: A unified, production-ready, accessible, and explainable **Smart School Management & AI Educational Platform** for **Govt. Boys Qazi Sultan Higher Secondary School, Kunri** (Sindh, Pakistan). Featuring full-stack role-based management portals (Administrator, Teacher, Student, Parent); Socratic AI Study Assistant; Document RAG; Personalised Learning Recommendations; AI Quiz Generation; Cybersecurity Threat Analyzer; Fast & Super AI Campus Guide Chatbot with Server-Sent Events (SSE) streaming and deterministic offline fallback; Supabase PostgreSQL with Row-Level Security; multi-stage Docker containerization; and **239 automated verification test assertions** passing with zero errors.
+> **Phase 8 Production Release**: A unified, production-ready, accessible, and explainable **Smart School Management & AI Educational Platform** for **Govt. Boys Qazi Sultan Higher Secondary School, Kunri** (Sindh, Pakistan). Featuring full-stack role-based management portals (Administrator, Teacher, Student, Parent); Socratic AI Study Assistant; Document RAG; Personalised Learning Recommendations; AI Quiz Generation; Cybersecurity Threat Analyzer; Fast & Super AI Campus Guide Chatbot with Server-Sent Events (SSE) streaming and deterministic offline fallback; Supabase PostgreSQL with Row-Level Security; multi-stage Docker containerization; and 259 automated checks across 7 test suites (offline mode; see [Automated Verification](#11-automated-verification--quality-assurance)).
 
 ---
 
@@ -52,20 +51,7 @@ This platform unifies the school's public website, academic management system, d
 
 ## 2. Platform Screenshots & Visual Tour
 
-> [!NOTE]
-> Below are designated anchors for genuine application screenshots taken from live demonstration environments.
-
-| Viewport | Component / Portal | Genuine Screenshot Location |
-|---|---|---|
-| **Public Portal** | Homepage & Floating School AI Guide | `docs/screenshots/01-public-homepage-ai.png` |
-| **Public Portal** | 5-Step Admissions Pipeline | `docs/screenshots/02-admissions-pipeline.png` |
-| **Student Portal** | Socratic AI Study Assistant with Hints | `docs/screenshots/03-student-socratic-ai.png` |
-| **Student Portal** | Cybersecurity Threat & Phishing Analyzer | `docs/screenshots/04-cyber-analyzer.png` |
-| **Student Portal** | Gamification Badges & Learning Progress | `docs/screenshots/05-gamification-badges.png` |
-| **Teacher Portal** | AI-Assisted Quiz Generation Workspace | `docs/screenshots/06-teacher-ai-quiz-generator.png` |
-| **Teacher Portal** | Class Analytics & Academic Insights | `docs/screenshots/07-teacher-analytics.png` |
-| **Admin Console** | Institutional Operations & Attendance Audit | `docs/screenshots/08-admin-operations.png` |
-| **Parent Portal** | Custodial Ward Academic Summary & Results | `docs/screenshots/09-parent-oversight.png` |
+Screenshots have not been added yet. Planned views: public homepage with the AI guide, admissions pipeline, Socratic study assistant, cybersecurity analyzer, gamification badges, teacher quiz generator, teacher analytics, admin operations and the parent summary.
 
 ---
 
@@ -79,7 +65,7 @@ This platform unifies the school's public website, academic management system, d
 - **In-Memory Retrieval**: BM25 Inverted Index & School Knowledge Grounding
 - **Validation**: [Zod](https://zod.dev/) 4.x
 - **Icons**: [Lucide React](https://lucide.dev/)
-- **Test Runner**: [tsx](https://github.com/privatenumber/tsx) automated test execution (**239 passed assertions**)
+- **Test Runner**: [tsx](https://github.com/privatenumber/tsx) automated test execution (259 checks across 7 suites)
 - **Containerization**: Docker (Alpine Linux, unprivileged `nextjs` system user, HEALTHCHECK)
 
 ---
@@ -113,7 +99,7 @@ Visit [http://localhost:3000](http://localhost:3000) for the public school websi
 
 ### Verification Commands
 ```bash
-# Run all 239 automated test assertions (Phases 2 through 8)
+# Run all 7 automated test suites (259 checks, Phases 2 through 8)
 npm test
 
 # Run TypeScript type validation
@@ -122,7 +108,7 @@ npm run type-check
 # Run ESLint quality validation
 npm run lint
 
-# Run Next.js production build (compiles and prerenders all 72 routes)
+# Run Next.js production build
 npm run build
 ```
 
@@ -130,17 +116,17 @@ npm run build
 
 ## 5. Evaluation Credentials & Demo Personas
 
-For demonstration, evaluation, and evaluation testing, four pre-configured accounts are active in the local store and can be accessed with one click from the Login page (`/portal/login`):
+In offline demo mode (no Supabase configured), four synthetic accounts are available through the one-click demo login on `/portal/login`:
 
-| Role | Name / Title | Institutional Email | Demo Password | Scope & Access Boundary |
-|---|---|---|---|---|
-| **Administrator** | Dr. Evelyn Montgomery | `admin@oakridgeacademy.edu` | `Admin@2026!` | Full institutional operations, faculty assignments, student rosters, digital library moderation, quiz governance, audit logs. |
-| **Teacher** | Dr. Marcus Chen | `m.chen@oakridgeacademy.edu` | `Teacher@2026!` | Assigned classes (AP Physics C), daily roll call, homework authoring, exam grading, **AI Quiz Generator**, **AI Academic Insights**. |
-| **Student** | Alex Vance (Grade 10) | `student.alex@oakridgeacademy.edu` | `Student@2026!` | Timetable, attendance ledger, certified report cards, quizzes, games, **AI Socratic Tutor**, **AI Cyber Threat Analyzer**, badges. |
-| **Parent** | Eleanor Vance | `parent.vance@oakridgeacademy.edu` | `Parent@2026!` | Custodial oversight: Ward attendance, results, homework deadlines, progress ledger (isolated strictly to authorized child). |
+| Role | Name / Title | Demo email | Scope & Access Boundary |
+|---|---|---|---|
+| **Administrator** | Dr. Evelyn Montgomery | `admin@oakridgeacademy.edu` | Full institutional operations, faculty assignments, student rosters, digital library moderation, quiz governance, audit logs. |
+| **Teacher** | Dr. Marcus Chen | `m.chen@oakridgeacademy.edu` | Assigned classes (AP Physics C), daily roll call, homework authoring, exam grading, **AI Quiz Generator**, **AI Academic Insights**. |
+| **Student** | Alex Vance (Grade 10) | `student.alex@oakridgeacademy.edu` | Timetable, attendance ledger, certified report cards, quizzes, games, **AI Socratic Tutor**, **AI Cyber Threat Analyzer**, badges. |
+| **Parent** | Eleanor Vance | `parent.vance@oakridgeacademy.edu` | Custodial oversight: Ward attendance, results, homework deadlines, progress ledger (isolated strictly to authorized child). |
 
 > [!IMPORTANT]
-> The demo credentials above are safe, synthetic credentials restricted exclusively to local evaluation and demonstration environments. When deploying to production with live Supabase Authentication, replace these with real, verified user accounts.
+> Demo passwords are not stored in the repository. Set `NEXT_PUBLIC_DEMO_*_PASSWORD` in `.env.local` (see `.env.example`) if you want to type them; otherwise a random password is generated per run and the one-click login still works. These accounts exist only in offline demo mode. With Supabase configured, sign-in uses Supabase Auth and real accounts.
 
 ---
 
@@ -273,18 +259,18 @@ Execute the migration scripts in [`supabase/migrations/`](./supabase/migrations/
 
 ## 11. Automated Verification & Quality Assurance
 
-The platform features **239 automated test assertions** across 7 dedicated test suites:
+The platform has **259 automated checks** across 7 test suites. Counts below are from `npm test` in offline mode (no Supabase or API keys), run on 22 December 2026; Phase 8 checks report connection status and pass when keys are absent.
 
 | Test Suite | File | Assertions Passed | Status |
 |---|---|---|---|
 | **Phase 2: Authorization & RLS** | `tests/phase2-authorisation-data.test.ts` | **38 / 38** | ✔ PASS |
 | **Phase 3: Digital Learning & Gamification** | `tests/phase3-learning-gamification.test.ts` | **37 / 37** | ✔ PASS |
 | **Phase 4: AI Platform & Socratic Tutor** | `tests/phase4-ai-platform.test.ts` | **28 / 28** | ✔ PASS |
-| **Phase 5: Production Readiness & Security** | `tests/phase5-production-readiness.test.ts` | **35 / 35** | ✔ PASS |
+| **Phase 5: Production Readiness & Security** | `tests/phase5-production-readiness.test.ts` | **55 / 55** | ✔ PASS |
 | **Phase 6: E2E User Journeys** | `tests/phase6-e2e-journeys.test.ts` | **49 / 49** | ✔ PASS |
 | **Phase 7: Fast & Super Chatbot Integration** | `tests/phase7-fast-super-chatbot.test.ts` | **30 / 30** | ✔ PASS |
 | **Phase 8: Live API Connection & Verification** | `tests/phase8-live-connection.test.ts` | **22 / 22** | ✔ PASS |
-| **Total Passed Assertions** | **All 7 Test Suites** | **239 / 239** | **100% PASS** |
+| **Total** | **All 7 Test Suites** | **259 / 259** | ✔ PASS |
 
 ---
 
