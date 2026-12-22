@@ -10,31 +10,50 @@ export interface AuthSession {
   expiresAt: number;
 }
 
+/**
+ * Offline demo accounts (used only when Supabase is not configured).
+ *
+ * Passwords are never stored in source control. Set them through
+ * NEXT_PUBLIC_DEMO_*_PASSWORD (see .env.example). When a variable is not set,
+ * a random password is generated for the running process, so the one-click
+ * demo login still works but no fixed password exists that anyone could reuse.
+ */
+function demoPassword(configured: string | undefined): string {
+  if (configured && configured.trim().length > 0) {
+    return configured;
+  }
+  const cryptoApi = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+  if (cryptoApi?.randomUUID) {
+    return `demo-${cryptoApi.randomUUID()}`;
+  }
+  return `demo-${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
+}
+
 export const SEED_CREDENTIALS = {
   admin: {
     email: "admin@oakridgeacademy.edu",
-    password: "Admin@2026!",
+    password: demoPassword(process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD),
     role: "administrator" as UserRole,
     name: "Dr. Evelyn Montgomery",
     id: "f0000000-0000-0000-0000-000000000001",
   },
   teacher: {
     email: "m.chen@oakridgeacademy.edu",
-    password: "Teacher@2026!",
+    password: demoPassword(process.env.NEXT_PUBLIC_DEMO_TEACHER_PASSWORD),
     role: "teacher" as UserRole,
     name: "Dr. Marcus Chen",
     id: "f0000000-0000-0000-0000-000000000002",
   },
   student: {
     email: "student.alex@oakridgeacademy.edu",
-    password: "Student@2026!",
+    password: demoPassword(process.env.NEXT_PUBLIC_DEMO_STUDENT_PASSWORD),
     role: "student" as UserRole,
     name: "Alex Vance",
     id: "f0000000-0000-0000-0000-000000000003",
   },
   parent: {
     email: "parent.vance@oakridgeacademy.edu",
-    password: "Parent@2026!",
+    password: demoPassword(process.env.NEXT_PUBLIC_DEMO_PARENT_PASSWORD),
     role: "parent" as UserRole,
     name: "Eleanor Vance",
     id: "f0000000-0000-0000-0000-000000000004",
