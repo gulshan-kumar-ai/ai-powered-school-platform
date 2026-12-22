@@ -865,7 +865,7 @@ export default function CompetitionDemoPage() {
                     </div>
                     <div className="flex items-center justify-between bg-slate-900 px-2 py-1 rounded">
                       <span className="text-slate-400">Password:</span>
-                      <span className="text-amber-300 select-all">{activeStep.credentials.pass}</span>
+                      <span className="text-amber-300">Use one-click demo login</span>
                     </div>
                   </div>
                 </div>
